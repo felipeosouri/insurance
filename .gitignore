@@ -1,0 +1,50 @@
+# Build outputs
+bin/
+obj/
+out/
+publish/
+
+# .NET / Visual Studio
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+TestResults/
+*.nupkg
+*.snupkg
+
+# NuGet
+packages/
+*.lock.json
+!packages.lock.json
+
+# Docker
+.dockerignore
+
+# Environment / secrets
+*.env
+.env.*
+appsettings.Development.json
+appsettings.Local.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Redis dump
+dump.rdb
+
+# Assessment source (not part of submission codebase)
+Technical_Lead_Assessment.pdf
+
+# Personal sustentation guide (not for public repo)
+Sustentacion_TechLead.docx
+
+# Node (used only for doc generation scripts, not part of the solution)
+node_modules/
+npm-deb

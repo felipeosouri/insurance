@@ -1,0 +1,33 @@
+version: '3.8'
+
+# InsuranceTech Demo Service — Docker Compose
+# Starts Redis + the Demo Service together.
+# Run: docker-compose up
+# Swagger: http://localhost:5000/swagger
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: insurancetech-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  demo-service:
+    build:
+      context: ./src
+      dockerfile: InsuranceTech.DemoService/Dockerfile
+    container_name: insurancetech-demo
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Redis=redis:6379
+      - DemoService__FailureMode=RandomFailure
+    depends_on:
+      redis:
+        condition: service_healthy
